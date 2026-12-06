@@ -14,7 +14,7 @@
   var W = 0, H = 0, dpr = 1, P = [], raf = 0, last = 0;
   var mouse = { x: -9999, y: -9999 };
   var col = { a: '31,78,61', b: '224,165,38' };
-  var LINK = 120, PUSH = 130;
+  var LINK = 105, PUSH = 110;
 
   function hexToRgb(h) {
     h = (h || '').trim().replace('#', '');
@@ -33,16 +33,16 @@
     W = window.innerWidth; H = window.innerHeight;
     cv.width = W * dpr; cv.height = H * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var n = Math.round(Math.min(W < 700 ? 28 : 64, (W * H) / 22000));
+    var n = Math.round(Math.min(W < 700 ? 14 : 34, (W * H) / 40000));
     while (P.length < n) P.push(make());
     P.length = n;
   }
   function make() {
-    var amber = Math.random() < 0.22;
+    var amber = Math.random() < 0.12;
     return {
       x: Math.random() * W, y: Math.random() * H,
-      vx: (Math.random() - 0.5) * 0.28, vy: (Math.random() - 0.5) * 0.28,
-      r: 1.2 + Math.random() * 1.8, c: amber ? 'b' : 'a'
+      vx: (Math.random() - 0.5) * 0.16, vy: (Math.random() - 0.5) * 0.16,
+      r: 1 + Math.random() * 1.1, c: amber ? 'b' : 'a'
     };
   }
 
@@ -54,10 +54,10 @@
     for (i = 0; i < P.length; i++) {
       p = P[i];
       dx = p.x - mouse.x; dy = p.y - mouse.y; d = Math.sqrt(dx * dx + dy * dy);
-      if (d < PUSH && d > 0.1) { f = (1 - d / PUSH) * 0.05; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
+      if (d < PUSH && d > 0.1) { f = (1 - d / PUSH) * 0.03; p.vx += (dx / d) * f; p.vy += (dy / d) * f; }
       p.vx *= 0.995; p.vy *= 0.995;
       var sp = Math.abs(p.vx) + Math.abs(p.vy);
-      if (sp < 0.12) { p.vx += (Math.random() - 0.5) * 0.02; p.vy += (Math.random() - 0.5) * 0.02; }
+      if (sp < 0.07) { p.vx += (Math.random() - 0.5) * 0.012; p.vy += (Math.random() - 0.5) * 0.012; }
       p.x += p.vx * dt; p.y += p.vy * dt;
       if (p.x < -10) p.x = W + 10; else if (p.x > W + 10) p.x = -10;
       if (p.y < -10) p.y = H + 10; else if (p.y > H + 10) p.y = -10;
@@ -67,12 +67,12 @@
       for (j = i + 1; j < P.length; j++) {
         q = P[j]; dx = p.x - q.x; dy = p.y - q.y; d = dx * dx + dy * dy;
         if (d < LINK * LINK) {
-          ctx.strokeStyle = 'rgba(' + col.a + ',' + (0.16 * (1 - Math.sqrt(d) / LINK)).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(' + col.a + ',' + (0.07 * (1 - Math.sqrt(d) / LINK)).toFixed(3) + ')';
           ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
         }
       }
-      ctx.fillStyle = 'rgba(' + col[p.c] + ',' + (p.c === 'b' ? 0.55 : 0.4) + ')';
+      ctx.fillStyle = 'rgba(' + col[p.c] + ',' + (p.c === 'b' ? 0.3 : 0.2) + ')';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832); ctx.fill();
     }
   }

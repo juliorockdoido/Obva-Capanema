@@ -21,8 +21,15 @@
 
 .rv-leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.5,.05,.25,1)}
 .rv-leaf.flip{transform:rotateY(-180deg)}
-.rv-book.single .rv-leaf{left:0;width:100%;transition:transform .85s cubic-bezier(.5,.05,.25,1),opacity .35s ease}
-.rv-book.single .rv-leaf.flip{transform:rotateY(-100deg);opacity:0;pointer-events:none;transition:transform .85s cubic-bezier(.5,.05,.25,1),opacity .45s ease .3s}
+.rv-book.single{transform-style:flat;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.28)}
+.rv-book.single .rv-leaf{left:0;width:100%;transition:none;transform:none}
+.rv-curl,.rv-flapw{position:absolute;inset:0}
+.rv-curl .rv-face{inset:0;cursor:pointer}
+.rv-flapw{pointer-events:none}
+.rv-flap{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;background:#EEEADB}
+.rv-leaf.anim .rv-curl{filter:drop-shadow(-5px 4px 7px rgba(0,0,0,.34));will-change:filter}
+.rv-leaf.anim .rv-flapw{filter:drop-shadow(-6px 5px 9px rgba(0,0,0,.42))}
+.rv-leaf.anim .rv-face,.rv-leaf.anim .rv-flap{will-change:clip-path,transform}
 
 .rv-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F4F1E8;box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
 .rv-face.verso{transform:rotateY(180deg)}
